@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Green Bean Casserole</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 15px;
+            background: linear-gradient(135deg, #e8f5e9 0%, #fff9e6 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        
+        h1 {
+            color: #2c5f2d;
+            border-bottom: 4px solid #97bf0d;
+            padding-bottom: 15px;
+            font-size: 1.8em;
+            margin-top: 0;
+            text-align: center;
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h2 {
+            color: #2c5f2d;
+            margin-top: 30px;
+            font-size: 1.4em;
+        }
+        
+        .info {
+            background: linear-gradient(135deg, #97bf0d 0%, #6fa108 100%);
+            color: white;
+            padding: 18px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(151, 191, 13, 0.3);
+        }
+        
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .checklist li {
+            padding: 15px;
+            margin: 12px 0;
+            background-color: #fafafa;
+            border-left: 5px solid #97bf0d;
+            border-radius: 10px;
+            display: flex;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .checklist li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        
+        .checklist li.checked {
+            background: linear-gradient(135deg, #c8e6c9 0%, #e8f5e9 100%);
+            opacity: 0.8;
+            text-decoration: line-through;
+            animation: checkPulse 0.5s ease;
+        }
+        
+        @keyframes checkPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .checklist input[type="checkbox"] {
+            margin-right: 15px;
+            margin-top: 4px;
+            min-width: 24px;
+            min-height: 24px;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: #2c5f2d;
+        }
+        
+        .step {
+            background: linear-gradient(135deg, #fff9e6 0%, #fffdf7 100%);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border-left: 6px solid #2c5f2d;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .step-number {
+            font-weight: bold;
+            color: #2c5f2d;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .timer-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            border: 3px solid #97bf0d;
+            box-shadow: 0 4px 15px rgba(151, 191, 13, 0.2);
+        }
+        
+        .timer-header {
+            text-align: center;
+            font-weight: bold;
+            color: #2c5f2d;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .timer-display {
+            font-size: 3em;
+            font-weight: bold;
+            color: #2c5f2d;
+            text-align: center;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            border-radius: 15px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .timer-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 16px 28px;
+            font-size: 17px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            min-width: 100px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            touch-action: manipulation;
+        }
+        
+        button:active {
+            transform: scale(0.95);
+        }
+        
+        .start-btn {
+            background: linear-gradient(135deg, #2c5f2d 0%, #1e4620 100%);
+            color: white;
+        }
+        
+        .start-btn:hover {
+            box-shadow: 0 6px 15px rgba(44, 95, 45, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .pause-btn {
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            color: white;
+        }
+        
+        .pause-btn:hover {
+            box-shadow: 0 6px 15px rgba(255, 152, 0, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #757575 0%, #616161 100%);
+            color: white;
+        }
+        
+        .reset-btn:hover {
+            box-shadow: 0 6px 15px rgba(117, 117, 117, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .timer-complete {
+            color: #d32f2f;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.3em;
+            animation: blink 1s infinite;
+            padding: 15px;
+            background-color: #ffebee;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        .temp-highlight {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe57f 100%);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+            box-shadow: 0 2px 5px rgba(255, 193, 7, 0.3);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #97bf0d 0%, #6fa108 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #97bf0d;
+            position: absolute;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+        
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 15px;
+                border-radius: 15px;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+                padding-bottom: 10px;
+            }
+            
+            h2 {
+                font-size: 1.2em;
+                margin-top: 20px;
+            }
+            
+            .info {
+                padding: 15px;
+                font-size: 0.95em;
+            }
+            
+            .checklist li {
+                padding: 12px;
+                margin: 10px 0;
+                font-size: 0.95em;
+            }
+            
+            .checklist input[type="checkbox"] {
+                min-width: 28px;
+                min-height: 28px;
+            }
+            
+            .step {
+                padding: 15px;
+                margin: 15px 0;
+            }
+            
+            .step-number {
+                font-size: 1.15em;
+            }
+            
+            .timer-display {
+                font-size: 2.5em;
+                padding: 15px;
+            }
+            
+            button {
+                padding: 18px 24px;
+                font-size: 16px;
+                min-width: 90px;
+            }
+            
+            .timer-section {
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .timer-display {
+                font-size: 2em;
+            }
+            
+            .timer-buttons {
+                gap: 8px;
+            }
+            
+            button {
+                padding: 16px 20px;
+                font-size: 15px;
+                min-width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🥘 Classic Green Bean Casserole</h1>
+        
+        <div class="info">
+            <strong>Prep:</strong> 10 min | <strong>Total:</strong> 40 min | <strong>Serves:</strong> 8 | <strong>Temp:</strong> <span class="temp-highlight">350°F</span>
+        </div>
+        
+        <h2>📋 What You'll Need</h2>
+        <ul class="checklist" id="ingredients">
+            <li>
+                <input type="checkbox" onchange="toggleCheck(this)">
+                <span>1 can (10 1/2 oz) Campbell's Condensed Cream of Mushroom Soup</span>
+            </li>
+            <li>
+                <input type="checkbox" onchange="toggleCheck(this)">
+                <span>1/2 cup milk</span>
+            </li>
+            <li>
+                <input type="checkbox" onchange="toggleCheck(this)">
+                <span>1 teaspoon soy sauce</span>
+            </li>
+            <li>
+                <input type="checkbox" onchange="toggleCheck(this)">
+                <span>1 dash black pepper</span>
+            </li>
+            <li>
+                <input type="checkbox" onchange="toggleCheck(this)">
+                <span>4 cups cooked cut green beans</span>
+            </li>
+            <li>
+                <input type="checkbox" onchange="toggleCheck(this)">
+                <span>1 1/3 cups French's French Fried Onions</span>
+            </li>
+        </ul>
+        
+        <h2>👨‍🍳 How to Make It</h2>
+        
+        <div class="step">
+            <div class="step-number">Step 1: Mix Ingredients</div>
+            <ul class="checklist">
+                <li>
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span>Stir the soup, milk, soy sauce, black pepper, beans and 2/3 cup onions in a 1 1/2-quart casserole</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">Step 2: First Bake</div>
+            <ul class="checklist">
+                <li>
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span>Bake at <span class="temp-highlight">350°F</span> for 25 minutes or until the bean mixture is hot and bubbling</span>
+                </li>
+            </ul>
+            
+            <div class="timer-section">
+                <div class="timer-header">⏱️ 25-Minute Timer</div>
+                <div class="timer-display" id="timer1-display">25:00</div>
+                <div id="timer1-alert" style="display: none;" class="timer-complete">⏰ TIME'S UP! Check if bubbling! ⏰</div>
+                <div class="timer-buttons">
+                    <button class="start-btn" onclick="startTimer(1)">Start</button>
+                    <button class="pause-btn" onclick="pauseTimer(1)">Pause</button>
+                    <button class="reset-btn" onclick="resetTimer(1)">Reset</button>
+                </div>
+            </div>
+            
+            <ul class="checklist">
+                <li>
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span>Stir the bean mixture</span>
+                </li>
+                <li>
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span>Sprinkle with the remaining 2/3 cup onions</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">Step 3: Final Bake</div>
+            <ul class="checklist">
+                <li>
+                    <input type="checkbox" onchange="toggleCheck(this)">
+                    <span>Bake for 5 minutes or until the onions are golden brown</span>
+                </li>
+            </ul>
+            
+            <div class="timer-section">
+                <div class="timer-header">⏱️ 5-Minute Timer</div>
+                <div class="timer-display" id="timer2-display">05:00</div>
+                <div id="timer2-alert" style="display: none;" class="timer-complete">⏰ TIME'S UP! Check if golden brown! ⏰</div>
+                <div class="timer-buttons">
+                    <button class="start-btn" onclick="startTimer(2)">Start</button>
+                    <button class="pause-btn" onclick="pauseTimer(2)">Pause</button>
+                    <button class="reset-btn" onclick="resetTimer(2)">Reset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const timers = {
+            1: { duration: 25 * 60, remaining: 25 * 60, interval: null, running: false },
+            2: { duration: 5 * 60, remaining: 5 * 60, interval: null, running: false }
+        };
+        
+        function toggleCheck(checkbox) {
+            const li = checkbox.parentElement;
+            if (checkbox.checked) {
+                li.classList.add('checked');
+                createConfetti(li);
+            } else {
+                li.classList.remove('checked');
+            }
+            updateProgress();
+        }
+        
+        function createConfetti(element) {
+            const colors = ['#97bf0d', '#2c5f2d', '#ff9800', '#ffd54f'];
+            const rect = element.getBoundingClientRect();
+            
+            for (let i = 0; i < 10; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.left = rect.left + rect.width / 2 + 'px';
+                confetti.style.top = rect.top + 'px';
+                confetti.style.width = '8px';
+                confetti.style.height = '8px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.zIndex = '1000';
+                
+                const angle = (Math.random() * 120 - 60) * Math.PI / 180;
+                const velocity = 100 + Math.random() * 100;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 200;
+                
+                confetti.style.animation = 'none';
+                confetti.style.transition = 'all 1s ease-out';
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.style.transform = `translate(${tx}px, ${ty + 400}px) rotate(${Math.random() * 720}deg)`;
+                    confetti.style.opacity = '0';
+                }, 10);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 1100);
+            }
+        }
+        
+        function updateProgress() {
+            // Update overall progress
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checkedBoxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            const progress = (checkedBoxes.length / allCheckboxes.length) * 100;
+            
+            // Check if a section is complete
+            if (checkedBoxes.length === allCheckboxes.length && allCheckboxes.length > 0) {
+                celebrate();
+            }
+        }
+        
+        function celebrate() {
+            // Big celebration when everything is done!
+            const colors = ['#97bf0d', '#2c5f2d', '#ff9800', '#ffd54f', '#4caf50'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.top = '-10px';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0%';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.style.zIndex = '1000';
+                    confetti.style.transition = 'all 3s ease-out';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.style.transform = `translate(${(Math.random() - 0.5) * 200}px, ${window.innerHeight + 20}px) rotate(${Math.random() * 720}deg)`;
+                        confetti.style.opacity = '0';
+                    }, 10);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3100);
+                }, i * 30);
+            }
+        }
+        
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        function updateDisplay(timerNum) {
+            const display = document.getElementById(`timer${timerNum}-display`);
+            display.textContent = formatTime(timers[timerNum].remaining);
+            
+            if (timers[timerNum].remaining <= 0) {
+                document.getElementById(`timer${timerNum}-alert`).style.display = 'block';
+                playAlert();
+            } else {
+                document.getElementById(`timer${timerNum}-alert`).style.display = 'none';
+            }
+        }
+        
+        function startTimer(timerNum) {
+            if (timers[timerNum].running) return;
+            
+            timers[timerNum].running = true;
+            timers[timerNum].interval = setInterval(() => {
+                if (timers[timerNum].remaining > 0) {
+                    timers[timerNum].remaining--;
+                    updateDisplay(timerNum);
+                } else {
+                    pauseTimer(timerNum);
+                }
+            }, 1000);
+        }
+        
+        function pauseTimer(timerNum) {
+            timers[timerNum].running = false;
+            if (timers[timerNum].interval) {
+                clearInterval(timers[timerNum].interval);
+                timers[timerNum].interval = null;
+            }
+        }
+        
+        function resetTimer(timerNum) {
+            pauseTimer(timerNum);
+            timers[timerNum].remaining = timers[timerNum].duration;
+            updateDisplay(timerNum);
+        }
+        
+        function playAlert() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Play three beeps
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        const oscillator = audioContext.createOscillator();
+                        const gainNode = audioContext.createGain();
+                        
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioContext.destination);
+                        
+                        oscillator.frequency.value = 800;
+                        oscillator.type = 'sine';
+                        
+                        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                        
+                        oscillator.start(audioContext.currentTime);
+                        oscillator.stop(audioContext.currentTime + 0.3);
+                    }, i * 400);
+                }
+            } catch (e) {
+                console.log('Audio not supported');
+            }
+        }
+    </script>
+</body>
+</html>
